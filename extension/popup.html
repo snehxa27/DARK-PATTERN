@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --background: #0a0a0f;
+      --foreground: #ffffff;
+      --primary: #7c3aed;
+      --primary-foreground: #ffffff;
+      --card: rgba(15, 15, 25, 0.8);
+      --border: rgba(255, 255, 255, 0.1);
+      --success: #10b981;
+      --destructive: #ef4444;
+      --muted: #1f1f2e;
+      --muted-foreground: #94a3b8;
+    }
+
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(124, 78, 237, 0.4);
+    }
+
+    .title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .status-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .score-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid var(--muted);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      position: relative;
+    }
+
+    .score-circle.green { border-color: var(--success); color: var(--success); }
+    .score-circle.red { border-color: var(--destructive); color: var(--destructive); }
+
+    .btn-scan {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn-scan:hover { transform: translateY(-2px); }
+    .btn-scan:active { transform: translateY(0); }
+
+    .loader {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      display: none;
+      animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .pattern-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .pattern-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--muted);
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.3s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-area { display: none; }
+    
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted-foreground);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-badge">🛡️</div>
+      <div class="title">Lumina Investigator</div>
+    </div>
+
+    <div id="initial-state" class="status-card">
+      <p style="font-size: 14px; margin-bottom: 20px; color: var(--muted-foreground);">Navigate to a site to begin auditing for manipulative patterns.</p>
+      <button id="scan-btn" class="btn-scan">
+        <div class="loader" id="loader"></div>
+        <span>Audit Current Tab</span>
+      </button>
+    </div>
+
+    <div id="results-area" class="results-area space-y-4">
+      <div class="status-card" id="main-status-card">
+        <div id="score-circle" class="score-circle">--</div>
+        <div id="risk-label" style="font-weight: 800; font-size: 18px; margin-bottom: 4px;">SCANNING...</div>
+        <div id="ethics-text" style="font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.05em;">Ethics Confidence</div>
+      </div>
+
+      <div id="pattern-list" class="pattern-list">
+        <!-- Pattern items injected here -->
+      </div>
+      
+      <button id="rescan-btn" class="btn-scan" style="margin-top: 12px; background: var(--muted);">
+        <span>Rescan Tab</span>
+      </button>
+    </div>
+
+    <div class="footer">
+      Lumina Forensic Engine v1.0
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
